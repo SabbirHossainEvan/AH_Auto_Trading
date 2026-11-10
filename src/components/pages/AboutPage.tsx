@@ -38,7 +38,7 @@ export function AboutPage() {
             <span className="inline-flex w-fit items-center gap-2 rounded-md bg-yellow/15 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-yellow">
               {t.nav.about}
             </span>
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
               {t.about.heroTitle}
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">

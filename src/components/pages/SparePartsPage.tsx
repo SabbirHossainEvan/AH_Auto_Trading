@@ -34,7 +34,7 @@ export function SparePartsPage() {
       {/* Hero */}
       <section className="bg-navy py-12 text-white lg:py-16">
         <Container className="max-w-3xl text-center">
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {t.partsPage.heroTitle}
           </h1>
           <p className="mt-3 text-base text-white/80 sm:text-lg">{t.partsPage.heroSubtitle}</p>

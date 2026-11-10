@@ -35,7 +35,7 @@ export function SellCarPage() {
               <ShieldCheck className="size-4" aria-hidden />
               {t.hero.trustBadge}
             </span>
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
               {t.sellCar.heroTitle}
             </h1>
             <p className="max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
