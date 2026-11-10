@@ -38,7 +38,7 @@ export function Hero() {
             {t.hero.eyebrow}
           </span>
 
-          <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="max-w-[14ch] text-balance text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
             {t.hero.headline}
           </h1>
 
