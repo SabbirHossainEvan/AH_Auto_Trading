@@ -309,7 +309,7 @@ export const translations: Record<Language, TranslationDict> = {
     },
     services: {
       heading: "OUR SERVICES",
-      subheading: "Three ways we help drivers in the Eastern Province",
+      subheading: "We buy damaged and unwanted vehicles across the Eastern Province",
       buyDamagedTitle: "Buy Damaged Cars",
       buyDamagedDesc:
         "Accident-damaged, engine-failed, flood-damaged or simply unwanted — we evaluate your vehicle and offer a fair, direct deal.",
@@ -601,7 +601,7 @@ export const translations: Record<Language, TranslationDict> = {
     },
     services: {
       heading: "خدماتنا",
-      subheading: "ثلاث طرق نساعد بها سائقي المنطقة الشرقية",
+      subheading: "نشتري السيارات التالفة وغير المرغوب فيها في المنطقة الشرقية",
       buyDamagedTitle: "شراء السيارات التالفة",
       buyDamagedDesc:
         "تالفة من حادث، عطل في المحرك، تالفة من فيضان أو غير مرغوب فيها — نقيّم سيارتك ونقدّم عرضاً مباشراً وعادلاً.",

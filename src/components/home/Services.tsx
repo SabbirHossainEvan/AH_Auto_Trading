@@ -5,10 +5,11 @@ import { useLanguage } from "@/i18n/useLanguage";
 import { Container } from "@/components/common/Container";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { HashLink } from "@/components/router/Link";
+import { business } from "@/lib/constants";
 import { motion } from "framer-motion";
-import { Car, Wrench, Package, ArrowRight } from "lucide-react";
+import { Car, ArrowRight, ClipboardCheck, MapPin } from "lucide-react";
 
-const IMG_BASE = "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt";
+const SERVICE_IMAGE = "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/790ee2015f0b.jpg";
 
 interface ServiceItem {
   title: string;
@@ -26,24 +27,10 @@ export function Services() {
     {
       title: t.services.buyDamagedTitle,
       description: t.services.buyDamagedDesc,
-      image: `${IMG_BASE}/60a588680d9a.jpg`,
+      image: SERVICE_IMAGE,
       icon: Car,
       to: "sell-your-car",
       alt: "Damaged car being evaluated for direct purchase",
-    },
-    {
-      title: t.services.repairedTitle,
-      description: t.services.repairedDesc,
-      image: `${IMG_BASE}/96efea58590d.jpg`,
-      icon: Wrench,
-      alt: "Repaired car ready for sale in the Eastern Province",
-    },
-    {
-      title: t.services.sparePartsTitle,
-      description: t.services.sparePartsDesc,
-      image: `${IMG_BASE}/317119315a13.jpg`,
-      icon: Package,
-      alt: "Used auto spare parts inventory",
     },
   ];
 
@@ -56,7 +43,7 @@ export function Services() {
           subtitle={t.services.subheading}
           className="mb-10 lg:mb-14"
         />
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid justify-items-center">
           {items.map((item, i) => (
             <motion.article
               key={item.title}
@@ -64,14 +51,14 @@ export function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="group flex flex-col overflow-hidden rounded-lg border border-gray-light bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
+              className="group flex w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-gray-light bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
             >
-              <div className="relative h-48 w-full overflow-hidden">
+              <div className="relative h-56 w-full overflow-hidden sm:h-72">
                 <Image
                   src={item.image}
                   alt={item.alt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 100vw, 672px"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
@@ -93,6 +80,26 @@ export function Services() {
               </div>
             </motion.article>
           ))}
+        </div>
+
+        <div className="mx-auto mt-8 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <article className="rounded-lg border border-gray-light bg-soft p-5">
+            <Car className="mb-3 size-6 text-brand" aria-hidden />
+            <h3 className="font-bold text-ink">{t.services.buyDamagedTitle}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-body">{t.services.buyDamagedDesc}</p>
+          </article>
+          <article className="rounded-lg border border-gray-light bg-soft p-5">
+            <ClipboardCheck className="mb-3 size-6 text-brand" aria-hidden />
+            <h3 className="font-bold text-ink">{t.howItWorks.heading}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-body">{t.howItWorks.subheading}</p>
+          </article>
+          <article className="rounded-lg border border-gray-light bg-soft p-5 sm:col-span-2 lg:col-span-1">
+            <MapPin className="mb-3 size-6 text-brand" aria-hidden />
+            <h3 className="font-bold text-ink">{t.serviceAreas.heading}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-body">
+              {business.serviceAreas.join(" · ")}
+            </p>
+          </article>
         </div>
       </Container>
     </section>
