@@ -14,8 +14,6 @@ export function Footer() {
     { label: t.nav.home, to: "" },
     { label: t.nav.about, to: "about" },
     { label: t.nav.sellYourCar, to: "sell-your-car" },
-    { label: t.nav.ourCars, to: "cars" },
-    { label: t.nav.spareParts, to: "spare-parts" },
     { label: t.nav.contact, to: "contact" },
   ];
 

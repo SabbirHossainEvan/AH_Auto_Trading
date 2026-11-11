@@ -24,8 +24,6 @@ export const routes = {
   home: "",
   about: "about",
   sellYourCar: "sell-your-car",
-  cars: "cars",
-  spareParts: "spare-parts",
   contact: "contact",
 } as const;
 

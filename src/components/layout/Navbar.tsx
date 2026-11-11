@@ -15,7 +15,7 @@ interface NavItem {
   label: string;
   to: string;
   /** The route name considered "active" when this link is visited. */
-  activeFor: "home" | "about" | "sell-your-car" | "cars" | "spare-parts" | "contact";
+  activeFor: "home" | "about" | "sell-your-car" | "contact";
 }
 
 export function Navbar() {
@@ -42,14 +42,11 @@ export function Navbar() {
     { label: t.nav.home, to: "", activeFor: "home" },
     { label: t.nav.about, to: "about", activeFor: "about" },
     { label: t.nav.sellYourCar, to: "sell-your-car", activeFor: "sell-your-car" },
-    { label: t.nav.ourCars, to: "cars", activeFor: "cars" },
-    { label: t.nav.spareParts, to: "spare-parts", activeFor: "spare-parts" },
     { label: t.nav.contact, to: "contact", activeFor: "contact" },
   ];
 
   const isActive = (item: NavItem) => {
     if (item.activeFor === "home") return route.name === "home";
-    if (item.activeFor === "cars") return route.name === "cars" || route.name === "car-detail";
     return route.name === item.activeFor;
   };
 

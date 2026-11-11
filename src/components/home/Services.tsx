@@ -15,7 +15,7 @@ interface ServiceItem {
   description: string;
   image: string;
   icon: typeof Car;
-  to: string;
+  to?: string;
   alt: string;
 }
 
@@ -36,7 +36,6 @@ export function Services() {
       description: t.services.repairedDesc,
       image: `${IMG_BASE}/96efea58590d.jpg`,
       icon: Wrench,
-      to: "cars",
       alt: "Repaired car ready for sale in the Eastern Province",
     },
     {
@@ -44,7 +43,6 @@ export function Services() {
       description: t.services.sparePartsDesc,
       image: `${IMG_BASE}/317119315a13.jpg`,
       icon: Package,
-      to: "spare-parts",
       alt: "Used auto spare parts inventory",
     },
   ];
@@ -83,13 +81,15 @@ export function Services() {
                 </span>
                 <h3 className="text-lg font-bold text-ink">{item.title}</h3>
                 <p className="flex-1 text-sm leading-relaxed text-body">{item.description}</p>
-                <HashLink
-                  to={item.to}
-                  className="mt-1 inline-flex items-center gap-1 text-sm font-bold text-brand transition-colors hover:text-yellow"
-                >
-                  {t.services.learnMore}
-                  <ArrowRight className="size-4 rtl-flip" aria-hidden />
-                </HashLink>
+                {item.to && (
+                  <HashLink
+                    to={item.to}
+                    className="mt-1 inline-flex items-center gap-1 text-sm font-bold text-brand transition-colors hover:text-yellow"
+                  >
+                    {t.services.learnMore}
+                    <ArrowRight className="size-4 rtl-flip" aria-hidden />
+                  </HashLink>
+                )}
               </div>
             </motion.article>
           ))}

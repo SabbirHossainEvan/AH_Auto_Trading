@@ -6,9 +6,6 @@ export type RouteName =
   | "home"
   | "about"
   | "sell-your-car"
-  | "cars"
-  | "car-detail"
-  | "spare-parts"
   | "contact";
 
 export interface Route {
@@ -34,11 +31,6 @@ function parseHash(hash: string): Route {
       return { name: "about" };
     case "sell-your-car":
       return { name: "sell-your-car" };
-    case "cars":
-      if (segments[1]) return { name: "car-detail", slug: decodeURIComponent(segments[1]) };
-      return { name: "cars" };
-    case "spare-parts":
-      return { name: "spare-parts" };
     case "contact":
       return { name: "contact" };
     default:
