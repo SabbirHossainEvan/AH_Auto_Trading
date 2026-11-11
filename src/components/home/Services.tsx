@@ -43,6 +43,35 @@ export function Services() {
           subtitle={t.services.subheading}
           className="mb-10 lg:mb-14"
         />
+        <div className="mx-auto mb-12 grid max-w-5xl gap-5 sm:grid-cols-2 sm:gap-6 lg:mb-16">
+          {[
+            {
+              src: "/WhatsApp%20Image%202026-11-11%20at%208.43.14%20PM.jpeg",
+              alt: "We buy damaged cars. Contact Afnan Hossain Auto Trading in Dammam, Al Khobar, or Jubail.",
+            },
+            {
+              src: "/WhatsApp%20Image%202026-11-11%20at%208.43.15%20PM.jpeg",
+              alt: "We buy damaged cars across the Eastern Province. Contact Afnan Hossain Auto Trading.",
+            },
+          ].map((poster) => (
+            <HashLink
+              key={poster.src}
+              to="sell-your-car"
+              className="group block overflow-hidden rounded-xl border border-gray-light bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+              aria-label={`${poster.alt} Open the sell your car page.`}
+            >
+              <div className="relative aspect-[3/4] w-full">
+                <Image
+                  src={poster.src}
+                  alt={poster.alt}
+                  fill
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 480px"
+                  className="object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+                />
+              </div>
+            </HashLink>
+          ))}
+        </div>
         <div className="grid justify-items-center">
           {items.map((item, i) => (
             <motion.article
