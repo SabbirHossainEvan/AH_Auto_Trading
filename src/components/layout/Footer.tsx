@@ -19,8 +19,6 @@ export function Footer() {
 
   const services = [
     t.services.buyDamagedTitle,
-    t.services.repairedTitle,
-    t.services.sparePartsTitle,
   ];
 
   return (
