@@ -10,13 +10,6 @@ import { openWhatsApp, whatsappMessages } from "@/lib/whatsapp";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { BrandButton } from "@/components/common/BrandButton";
 import { MessageCircle, ShieldCheck } from "lucide-react";
 
@@ -26,7 +19,6 @@ const contactSchema = z.object({
     .string()
     .min(8, "invalidPhone")
     .regex(/^[+\d\s()-]+$/, "invalidPhone"),
-  serviceType: z.string().min(1, "required"),
   message: z.string().min(10, "minChars"),
 });
 
@@ -40,8 +32,6 @@ export function ContactForm() {
   const {
     register,
     handleSubmit,
-    setValue,
-    watch,
     reset,
     formState: { errors },
   } = useForm<ContactFormValues>({
@@ -49,19 +39,9 @@ export function ContactForm() {
     defaultValues: {
       fullName: "",
       phone: "",
-      serviceType: "",
       message: "",
     },
   });
-
-  const serviceValue = watch("serviceType");
-
-  const services = [
-    { value: "buy-damaged", label: t.forms.serviceBuyDamaged },
-    { value: "buy-repaired", label: t.forms.serviceBuyRepaired },
-    { value: "parts", label: t.forms.serviceParts },
-    { value: "general", label: t.forms.serviceGeneral },
-  ];
 
   const getErrorMessage = (key?: string) => {
     if (!key) return undefined;
@@ -77,12 +57,9 @@ export function ContactForm() {
 
   const onSubmit = (data: ContactFormValues) => {
     setSubmitting(true);
-    const serviceLabel =
-      services.find((s) => s.value === data.serviceType)?.label ?? data.serviceType;
     const message = whatsappMessages.contact(lang, {
       name: data.fullName,
       phone: data.phone,
-      serviceType: serviceLabel,
       message: data.message,
     });
     openWhatsApp(message);
@@ -136,34 +113,6 @@ export function ContactForm() {
             <span className="text-xs text-destructive">{getErrorMessage(errors.phone.message)}</span>
           )}
         </div>
-      </div>
-
-      <div className="flex flex-col gap-1.5">
-        <Label htmlFor="c-serviceType" className={labelClass}>
-          {t.forms.serviceType}
-        </Label>
-        <Select
-          value={serviceValue}
-          onValueChange={(v) => setValue("serviceType", v, { shouldValidate: true })}
-        >
-          <SelectTrigger
-            id="c-serviceType"
-            className="h-11 w-full border-gray-light bg-white focus:border-brand"
-            aria-invalid={!!errors.serviceType}
-          >
-            <SelectValue placeholder={t.forms.selectService} />
-          </SelectTrigger>
-          <SelectContent>
-            {services.map((s) => (
-              <SelectItem key={s.value} value={s.value}>
-                {s.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        {errors.serviceType && (
-          <span className="text-xs text-destructive">{getErrorMessage(errors.serviceType.message)}</span>
-        )}
       </div>
 
       <div className="flex flex-col gap-1.5">

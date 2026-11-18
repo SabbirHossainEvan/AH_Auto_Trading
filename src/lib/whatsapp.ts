@@ -81,7 +81,7 @@ export const whatsappMessages = {
 
   contact: (
     lang: Lang,
-    details: { name: string; phone: string; serviceType: string; message: string },
+    details: { name: string; phone: string; message: string },
   ): string => {
     const lines =
       lang === "ar"
@@ -89,14 +89,12 @@ export const whatsappMessages = {
             "مرحباً، لدي استفسار:",
             `الاسم: ${details.name}`,
             `الهاتف: ${details.phone}`,
-            `نوع الخدمة: ${details.serviceType}`,
             `الرسالة: ${details.message}`,
           ]
         : [
             "Hello, I have an inquiry:",
             `Name: ${details.name}`,
             `Phone: ${details.phone}`,
-            `Service type: ${details.serviceType}`,
             `Message: ${details.message}`,
           ];
     return lines.join("\n");
