@@ -10,7 +10,7 @@ import { openWhatsApp, whatsappMessages } from "@/lib/whatsapp";
 import { motion } from "framer-motion";
 import { MessageCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
 
-const HERO_IMAGE = "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/790ee2015f0b.jpg";
+const HERO_IMAGE = "/damaged-car-clean.jpg";
 
 export function Hero() {
   const { t, lang } = useLanguage();

@@ -9,7 +9,7 @@ import { business } from "@/lib/constants";
 import { motion } from "framer-motion";
 import { Car, ArrowRight, ClipboardCheck, MapPin } from "lucide-react";
 
-const SERVICE_IMAGE = "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/790ee2015f0b.jpg";
+const SERVICE_IMAGE = "/damaged-car-clean.jpg";
 
 interface ServiceItem {
   title: string;
