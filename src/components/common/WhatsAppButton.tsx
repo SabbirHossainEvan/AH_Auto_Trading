@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
 interface WhatsAppButtonProps {
   message?: string;
   children: ReactNode;
-  variant?: "whatsapp" | "navy" | "outline" | "yellow";
+  variant?: "whatsapp" | "navy" | "outline" | "outlineOnDark" | "yellow";
   size?: "sm" | "md" | "lg";
   className?: string;
   /** If true, use a generic service-inquiry message regardless of context. */

@@ -259,6 +259,7 @@ export interface TranslationDict {
     openMenu: string;
     whatsapp: string;
     callNow: string;
+    search: string;
     viewAll: string;
     learnMore: string;
   };
@@ -550,6 +551,7 @@ export const translations: Record<Language, TranslationDict> = {
       openMenu: "Open menu",
       whatsapp: "WhatsApp",
       callNow: "Call Now",
+      search: "Search",
       viewAll: "View All",
       learnMore: "Learn more",
     },
@@ -842,6 +844,7 @@ export const translations: Record<Language, TranslationDict> = {
       openMenu: "فتح القائمة",
       whatsapp: "واتساب",
       callNow: "اتصل الآن",
+      search: "بحث",
       viewAll: "عرض الكل",
       learnMore: "اعرف المزيد",
     },

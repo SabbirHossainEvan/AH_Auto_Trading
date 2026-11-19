@@ -37,7 +37,7 @@ export function ContactPage() {
               transition={{ duration: 0.4 }}
               className="flex flex-col gap-6 rounded-lg border border-gray-light bg-soft p-6 sm:p-8"
             >
-              <h2 className="text-lg font-bold text-ink">{t.contact.getInTouch}</h2>
+              <h2 className="text-lg font-bold text-ink">{t.footer.getInTouch}</h2>
 
               <div className="flex flex-col gap-4">
                 <div className="flex items-start gap-3">
