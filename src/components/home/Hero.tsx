@@ -102,6 +102,7 @@ export function Hero() {
               alt="Damaged car ready for evaluation by Afnan Hossain Auto Trading"
               fill
               priority
+              loading="eager"
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />

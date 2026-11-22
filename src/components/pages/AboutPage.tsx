@@ -12,7 +12,7 @@ import { business } from "@/lib/constants";
 import { motion } from "framer-motion";
 import { Car, Wrench, Package, ShieldCheck, ArrowRight, MapPin } from "lucide-react";
 
-const ABOUT_HERO = "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/96efea58590d.jpg";
+const ABOUT_HERO = "/damaged-car-clean.jpg";
 
 export function AboutPage() {
   const { t } = useLanguage();
@@ -61,6 +61,7 @@ export function AboutPage() {
                 alt="Afnan Hossain Auto Trading — repaired car for sale"
                 fill
                 priority
+                loading="eager"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
